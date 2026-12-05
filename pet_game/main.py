@@ -69,6 +69,14 @@ def load():
     except (OSError,ValueError):
         notice.config(text='불러오기 실패:저장 파일 확인')
 
+def decrease_energy():
+    # 에너지 1감소, 최소0
+    pet.energy = max(0, pet.energy-1)
+    # 화면 갱신
+    refresh()
+    # 1000ms(1초) 뒤 다시 실행
+    window.after(1000,decrease_energy)
+
 tk.Button(window, text='이름변경',command=rename, width=20).pack(pady=2)
 tk.Button(window, text='밥주기',command=feed, width=20).pack(pady=2)
 tk.Button(window, text='놀기',command=play, width=20).pack(pady=2)
@@ -76,5 +84,5 @@ tk.Button(window, text='저장',command=save, width=20).pack(pady=2)
 tk.Button(window, text='불러오기',command=load, width=20).pack(pady=2)
 
 refresh()
-# window.after
+window.after(5000, decrease_energy)
 window.mainloop()
